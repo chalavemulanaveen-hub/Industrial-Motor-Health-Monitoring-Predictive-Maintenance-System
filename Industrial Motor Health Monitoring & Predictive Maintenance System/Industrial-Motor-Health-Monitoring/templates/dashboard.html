@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Motor Health Dashboard</title>
+
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+
+</head>
+
+
+<body>
+
+
+<div class="dashboard-container">
+
+
+
+<header>
+
+<h1>
+🏭 Industrial Motor Health Monitoring
+</h1>
+
+
+<p>
+Predictive Maintenance & Condition Monitoring System
+</p>
+
+
+</header>
+
+
+
+
+<div class="cards">
+
+
+
+<div class="motor-card">
+
+<h3>Voltage</h3>
+
+<h2>{{data[0][1]}} V</h2>
+
+</div>
+
+
+
+
+<div class="motor-card">
+
+<h3>Current</h3>
+
+<h2>{{data[0][2]}} A</h2>
+
+</div>
+
+
+
+
+<div class="motor-card">
+
+<h3>Temperature</h3>
+
+<h2>{{data[0][3]}} °C</h2>
+
+</div>
+
+
+
+
+<div class="motor-card">
+
+<h3>Vibration</h3>
+
+<h2>{{data[0][4]}} mm/s</h2>
+
+</div>
+
+
+
+
+<div class="motor-card">
+
+<h3>Motor Speed</h3>
+
+<h2>{{data[0][5]}} RPM</h2>
+
+</div>
+
+
+
+
+<div class="motor-card">
+
+<h3>Power</h3>
+
+<h2>{{data[0][6]}} kW</h2>
+
+</div>
+
+
+
+
+<div class="motor-card">
+
+<h3>Efficiency</h3>
+
+<h2>{{data[0][7]}} %</h2>
+
+</div>
+
+
+
+
+<div class="health-card">
+
+<h3>Motor Health</h3>
+
+<h2>{{data[0][8]}}</h2>
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+<!-- Chart Section -->
+
+<div class="chart-box">
+
+
+<h2>
+Motor Temperature Monitoring
+</h2>
+
+
+<canvas id="temperatureChart"></canvas>
+
+
+</div>
+
+
+
+
+
+<!-- History Table -->
+
+
+<div class="table-box">
+
+
+<h2>
+Motor Data History
+</h2>
+
+
+
+<table>
+
+
+<tr>
+
+<th>ID</th>
+
+<th>Voltage</th>
+
+<th>Current</th>
+
+<th>Temp</th>
+
+<th>Vibration</th>
+
+<th>RPM</th>
+
+<th>Power</th>
+
+<th>Efficiency</th>
+
+<th>Status</th>
+
+<th>Time</th>
+
+
+</tr>
+
+
+
+{% for row in data %}
+
+
+<tr>
+
+<td>{{row[0]}}</td>
+
+<td>{{row[1]}}</td>
+
+<td>{{row[2]}}</td>
+
+<td>{{row[3]}}</td>
+
+<td>{{row[4]}}</td>
+
+<td>{{row[5]}}</td>
+
+<td>{{row[6]}}</td>
+
+<td>{{row[7]}}</td>
+
+<td>{{row[8]}}</td>
+
+<td>{{row[9]}}</td>
+
+
+</tr>
+
+
+{% endfor %}
+
+
+
+</table>
+
+
+</div>
+
+
+
+
+<br>
+
+
+<a href="/dashboard">
+
+<button>
+Refresh Motor Data
+</button>
+
+</a>
+
+
+<a href="/prediction">
+
+<button>
+
+AI Health Prediction
+
+</button>
+
+</a>
+<a href="/logout">
+
+<button class="logout">
+Logout
+</button>
+
+</a>
+
+
+
+</div>
+
+
+
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+
+
+</body>
+
+
+</html>
